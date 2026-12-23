@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#183c35" />
+  <title>Una sorpresa para vos ✨</title>
+  <style>
+    :root {
+      --pine: #183c35;
+      --pine-2: #28564b;
+      --cream: #f7f3e9;
+      --paper: #fffdf7;
+      --clay: #bd755a;
+      --gold: #d8b978;
+      --ink: #263b35;
+      --muted: #6d7b72;
+      --shadow: 0 22px 70px rgba(22, 48, 41, .17);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(216,185,120,.18), transparent 26rem),
+        radial-gradient(circle at 95% 75%, rgba(189,117,90,.10), transparent 24rem),
+        var(--cream);
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+    button { font: inherit; }
+    .page-shell { width: min(1120px, calc(100% - 34px)); margin: 0 auto; }
+    .topline {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      padding: 26px 0 8px; color: var(--pine-2);
+      font: 700 11px/1.2 Arial, sans-serif; letter-spacing: .22em; text-transform: uppercase;
+    }
+    .topline::before, .topline::after { content: ''; width: 36px; height: 1px; background: var(--gold); }
+
+    /* Pantalla inicial */
+    .intro {
+      min-height: calc(100svh - 65px);
+      display: grid; place-items: center; padding: 30px 0 70px;
+      text-align: center;
+    }
+    .gift-card {
+      width: min(580px, 100%); padding: 46px 28px 40px;
+      position: relative; overflow: hidden;
+      background: rgba(255,253,247,.88); border: 1px solid rgba(216,185,120,.65);
+      border-radius: 28px; box-shadow: var(--shadow);
+    }
+    .gift-card::before, .gift-card::after {
+      content: '✦'; position: absolute; color: var(--gold); opacity: .75; font-size: 19px;
+    }
+    .gift-card::before { left: 28px; top: 25px; }
+    .gift-card::after { right: 28px; bottom: 23px; }
+    .eyebrow { color: var(--clay); font: 700 11px/1.4 Arial, sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+    h1 { color: var(--pine); font-size: clamp(2.25rem, 6vw, 3.55rem); line-height: 1.04; font-weight: 500; margin: 14px 0 12px; }
+    .intro-copy { color: var(--muted); font-size: 1.08rem; line-height: 1.6; margin: 0 auto 28px; max-width: 390px; }
+    .gift-button {
+      width: 172px; height: 164px; border: 0; background: transparent; cursor: pointer;
+      display: block; margin: 0 auto 25px; position: relative; padding: 0;
+      transition: transform .25s ease;
+    }
+    .gift-button:hover { transform: translateY(-5px) rotate(-1deg); }
+    .gift-button:focus-visible, .open-link:focus-visible { outline: 3px solid var(--clay); outline-offset: 5px; border-radius: 14px; }
+    .gift-box { position: absolute; width: 132px; height: 94px; left: 20px; bottom: 11px; background: var(--clay); border-radius: 8px 8px 13px 13px; box-shadow: 0 14px 22px rgba(91,53,38,.2); }
+    .gift-box::before { content: ''; position: absolute; width: 23px; height: 100%; left: 54px; top: 0; background: var(--gold); }
+    .gift-box::after { content: ''; position: absolute; height: 18px; left: -7px; right: -7px; bottom: -8px; background: #9f5b45; border-radius: 0 0 12px 12px; }
+    .gift-lid { position: absolute; z-index: 2; width: 150px; height: 25px; left: 11px; bottom: 100px; background: #c98466; border-radius: 7px; transform-origin: 14% 90%; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+    .gift-lid::before { content: ''; position: absolute; width: 23px; height: 25px; left: 63px; background: var(--gold); }
+    .bow { position: absolute; z-index: 3; left: 64px; bottom: 121px; width: 45px; height: 30px; }
+    .bow::before, .bow::after { content: ''; position: absolute; width: 24px; height: 20px; border: 7px solid var(--gold); border-radius: 50% 50% 10% 50%; }
+    .bow::before { left: -5px; transform: rotate(25deg); }
+    .bow::after { right: -5px; transform: scaleX(-1) rotate(25deg); }
+    .gift-button.opened .gift-lid { transform: translate(-8px,-35px) rotate(-24deg); }
+    .gift-button.opened .bow { transform: translate(-9px,-34px) rotate(-24deg); transition: transform .7s ease; }
+    .open-label { display: inline-flex; align-items: center; gap: 10px; color: var(--paper); background: var(--pine); border-radius: 100px; padding: 15px 23px; font: 700 12px Arial, sans-serif; letter-spacing: .13em; text-transform: uppercase; box-shadow: 0 9px 20px rgba(24,60,53,.18); }
+    .open-label span { font-size: 16px; }
+    .hint { margin: 17px 0 0; color: #8c958c; font: 11px Arial, sans-serif; letter-spacing: .05em; }
+
+    /* Sorpresa */
+    .reveal { display: none; padding: 8px 0 78px; animation: rise .85s ease both; }
+    .reveal.visible { display: block; }
+    @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    .hero {
+      min-height: 495px; border-radius: 26px; overflow: hidden; position: relative;
+      display: flex; align-items: end; background: #294a40;
+      box-shadow: var(--shadow);
+    }
+    .hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13,35,31,.78), rgba(13,35,31,.27) 75%), linear-gradient(0deg, rgba(13,35,31,.55), transparent 65%), url('https://i0.wp.com/www.patagoniaandina.com/wp-content/uploads/2020/04/Volcan-Lanin.jpg?resize=1400%2C930&ssl=1') center 48%/cover; transform: scale(1.01); }
+    .hero-content { position: relative; z-index: 1; color: white; padding: clamp(28px, 6vw, 66px); max-width: 720px; }
+    .hero-kicker { font: 700 11px Arial, sans-serif; letter-spacing: .23em; text-transform: uppercase; color: #f1dca9; }
+    .hero h2 { font-size: clamp(2.8rem, 7vw, 5.5rem); line-height: .98; font-weight: 500; margin: 18px 0; }
+    .hero-subtitle { font-size: clamp(1.05rem, 2.2vw, 1.28rem); line-height: 1.55; max-width: 510px; color: rgba(255,255,255,.9); margin: 0; }
+    .date-pill { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; padding: 12px 17px; border: 1px solid rgba(255,255,255,.45); border-radius: 100px; background: rgba(255,255,255,.12); backdrop-filter: blur(8px); font: 700 12px Arial,sans-serif; letter-spacing: .1em; }
+    .date-pill .calendar { color: #f1dca9; font-size: 17px; }
+    .story { width: min(850px, 100%); margin: 0 auto; padding: 66px 20px 30px; text-align: center; }
+    .story .eyebrow { margin-bottom: 15px; }
+    .story h3 { margin: 0 auto 20px; color: var(--pine); font-size: clamp(2rem, 4.5vw, 3.1rem); line-height: 1.1; font-weight: 500; max-width: 660px; }
+    .story p { color: #64746b; font-size: 1.13rem; line-height: 1.8; margin: 0 auto; max-width: 690px; }
+    .details { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; margin: 32px auto 0; max-width: 770px; }
+    .detail { background: rgba(255,253,247,.8); border: 1px solid rgba(216,185,120,.42); border-radius: 15px; padding: 17px 12px; }
+    .detail b { display: block; color: var(--pine); font: 700 11px Arial,sans-serif; letter-spacing: .13em; text-transform: uppercase; margin-bottom: 7px; }
+    .detail span { font-size: .98rem; color: var(--muted); }
+    .description-copy {
+      max-width: 740px;
+      margin: 0 auto;
+      color: #64746b;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      text-align: left;
+    }
+    .description-copy.collapsed {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 4;
+      overflow: hidden;
+    }
+    .description-copy p { margin: 0; max-width: none; color: inherit; font: inherit; }
+    .description-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 16px auto 0;
+      padding: 10px 17px;
+      border: 1px solid rgba(40,86,75,.28);
+      border-radius: 100px;
+      color: var(--pine-2);
+      background: rgba(255,253,247,.75);
+      cursor: pointer;
+      font: 700 11px Arial,sans-serif;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .description-toggle:hover { background: #fffdf7; transform: translateY(-1px); }
+    .description-toggle:focus-visible, .carousel-arrow:focus-visible, .carousel-dot:focus-visible {
+      outline: 3px solid var(--clay);
+      outline-offset: 3px;
+    }
+    .gallery { margin: 32px 0 0; }
+    .gallery-heading { text-align: center; color: var(--pine); font-size: 2rem; font-weight: 500; margin: 0 0 22px; }
+    .carousel { width: min(850px, 100%); margin: 0 auto; }
+    .carousel-viewport {
+      position: relative;
+      overflow: hidden;
+      border-radius: 17px;
+      background: #d6dfd4;
+      box-shadow: 0 9px 25px rgba(22,48,41,.12);
+    }
+    .carousel-track { display: flex; transition: transform .45s ease; will-change: transform; }
+    .carousel-slide { flex: 0 0 100%; min-width: 0; margin: 0; }
+    .carousel-slide img {
+      display: block;
+      width: 100%;
+      height: clamp(260px, 52vw, 510px);
+      object-fit: cover;
+    }
+    .carousel-arrow {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255,255,255,.65);
+      border-radius: 50%;
+      color: white;
+      background: rgba(24,60,53,.72);
+      cursor: pointer;
+      font: 26px/1 Arial,sans-serif;
+      transform: translateY(-50%);
+      transition: background .2s ease, transform .2s ease;
+    }
+    .carousel-arrow:hover { background: rgba(24,60,53,.95); transform: translateY(-50%) scale(1.06); }
+    .carousel-arrow.prev { left: 14px; }
+    .carousel-arrow.next { right: 14px; }
+    .carousel-meta { display: flex; align-items: center; justify-content: center; gap: 13px; margin-top: 15px; }
+    .carousel-dots { display: flex; justify-content: center; align-items: center; gap: 9px; }
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: 0;
+      border-radius: 50px;
+      background: rgba(40,86,75,.28);
+      cursor: pointer;
+      transition: width .2s ease, background .2s ease;
+    }
+    .carousel-dot.active { width: 23px; background: var(--pine-2); }
+    .carousel-counter { color: var(--muted); font: 700 10px Arial,sans-serif; letter-spacing: .08em; }
+    .closing { text-align: center; width: min(690px, 100%); margin: 60px auto 0; padding: 38px 24px; border-top: 1px solid rgba(189,117,90,.3); border-bottom: 1px solid rgba(189,117,90,.3); }
+    .closing .spark { color: var(--clay); font-size: 22px; }
+    .closing p { color: var(--pine); font-size: clamp(1.35rem, 3vw, 1.8rem); line-height: 1.45; margin: 13px 0 0; }
+    .closing small { display: block; color: var(--muted); font: 700 10px Arial,sans-serif; letter-spacing: .18em; margin-top: 18px; text-transform: uppercase; }
+    .source-note { max-width: 780px; margin: 24px auto 0; text-align: center; color: #8b958d; font: 11px/1.6 Arial,sans-serif; padding: 0 16px; }
+    .source-note a { color: var(--pine-2); }
+    .back-link { display: block; margin: 25px auto 0; background: transparent; border: 0; color: var(--pine-2); cursor: pointer; font: 700 11px Arial,sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+
+    @media (max-width: 700px) {
+      .gift-card { padding: 42px 20px 35px; }
+      .hero { min-height: 540px; }
+      .hero::before { background-position: 57% center; }
+      .hero-content { padding: 30px 24px 38px; }
+      .details { grid-template-columns: 1fr; max-width: 380px; }
+      .detail { display: flex; justify-content: space-between; align-items: center; text-align: left; gap: 15px; }
+      .detail b { margin: 0; }
+      .carousel-slide img { height: 300px; }
+      .carousel-arrow { width: 39px; height: 39px; }
+      .description-copy { font-size: 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <div class="topline">Una sorpresa especial</div>
+
+    <section class="intro" id="intro" aria-labelledby="intro-title">
+      <div class="gift-card">
+        <div class="eyebrow">Navidad · 2026</div>
+        <h1 id="intro-title">Hay un regalo<br>esperándote...</h1>
+        <p class="intro-copy">Esta vez no viene en una caja común. Viene con paisajes, agua calentita y una aventura para compartir.</p>
+        <button class="gift-button" id="giftButton" type="button" aria-label="Abrir el regalo">
+          <span class="gift-lid"></span><span class="bow"></span><span class="gift-box"></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="reveal" id="reveal" aria-live="polite">
+      <header class="hero">
+        <div class="hero-content">
+          <div class="hero-kicker">Nuestro próximo plan</div>
+          <h2>Entre<br>Volcanes<br>y Termas</h2>
+          <p class="hero-subtitle">Una experiencia para perderse entre los paisajes de la Patagonia y regalarse un momento de naturaleza y relax.</p>
+          <div class="date-pill"><span class="calendar">▦</span> JUEVES · 21 DE ENERO DE 2027</div>
+        </div>
+      </header>
+
+      <section class="story">
+        <div class="eyebrow">Preparate para vivirlo</div>
+        <h3>Un día distinto, en un lugar increíble.</h3>
+        <div class="description-copy collapsed" id="excursionDescription">
+          <p>Partimos por la mañana desde San Martín de los Andes, recorriendo la Ruta Nacional 40 hasta Junín de los Andes y continuando por la Ruta Provincial 60. Durante el trayecto disfrutaremos de los paisajes de la estepa patagónica, el río Malleo y los bosques de araucarias, con vistas privilegiadas del imponente Volcán Lanín.<br><br>
+          Llegaremos al Paso Internacional Mamuil Malal, donde realizaremos los trámites migratorios correspondientes para ingresar a Chile. Continuaremos bordeando el río Trancura hasta Curarrehue, un pintoresco pueblo de montaña de la Región de La Araucanía, rodeado de bosques nativos, ríos y volcanes, donde se destaca la cultura mapuche.<br><br>
+          Luego nos dirigiremos a las Termas de Menetue, un complejo termal ubicado en un entorno natural privilegiado, ideal para relajarse y disfrutar de sus piscinas de aguas termales, tanto al aire libre como cubiertas, con distintas temperaturas. Tendremos tiempo para descansar, renovar energías y disfrutar de la tranquilidad de la precordillera chilena.<br><br>
+          Después del almuerzo, emprenderemos el regreso por la misma ruta, atravesando nuevamente Curarrehue y el Paso Internacional Mamuil Malal, donde realizaremos los trámites migratorios de ingreso a Argentina. Finalmente, regresaremos a San Martín de los Andes, luego de una jornada que combina naturaleza, paisajes cordilleranos, cultura y bienestar.</p>
+        </div>
+        <button class="description-toggle" id="descriptionToggle" type="button" aria-expanded="false" aria-controls="excursionDescription">
+          Leer descripción completa <span aria-hidden="true">⌄</span>
+        </button>
+        <div class="details" aria-label="Detalles del regalo">
+          <div class="detail"><b>La experiencia</b><span>Entre Volcanes y Termas</span></div>
+          <div class="detail"><b>La fecha</b><span>21 de enero de 2027</span></div>
+        </div>
+      </section>
+
+      <section class="gallery" aria-labelledby="gallery-title">
+        <h3 class="gallery-heading" id="gallery-title">Un adelanto de lo que nos espera</h3>
+        <div class="carousel" aria-label="Fotos de la excursión">
+          <div class="carousel-viewport">
+            <div class="carousel-track" id="carouselTrack">
+              <figure class="carousel-slide"><img src="imagenes/1.png" alt="Paisaje de la excursión, imagen 1" loading="lazy"></figure>
+              <figure class="carousel-slide"><img src="imagenes/2.png" alt="Paisaje de la excursión, imagen 2" loading="lazy"></figure>
+              <figure class="carousel-slide"><img src="imagenes/3.png" alt="Paisaje de la excursión, imagen 3" loading="lazy"></figure>
+              <figure class="carousel-slide"><img src="imagenes/4.png" alt="Paisaje de la excursión, imagen 4" loading="lazy"></figure>
+              <figure class="carousel-slide"><img src="imagenes/5.png" alt="Paisaje de la excursión, imagen 5" loading="lazy"></figure>
+              <figure class="carousel-slide"><img src="imagenes/6.png" alt="Paisaje de la excursión, imagen 6" loading="lazy"></figure>
+            </div>
+            <button class="carousel-arrow prev" id="previousPhoto" type="button" aria-label="Ver foto anterior">‹</button>
+            <button class="carousel-arrow next" id="nextPhoto" type="button" aria-label="Ver foto siguiente">›</button>
+          </div>
+          <div class="carousel-meta">
+            <div class="carousel-dots" id="carouselDots" aria-label="Seleccionar foto"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing">
+        <div class="spark">✦ ✧ ✦</div>
+        <p>Porque los mejores regalos no se guardan: se viven.<br>Y este lo vamos a disfrutar juntos.</p>
+        <small>Con mucho amor</small>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    // Apertura del regalo: se mantiene al hacer clic directamente sobre la caja.
+    const giftButton = document.getElementById('giftButton');
+    const intro      = document.getElementById('intro');
+    const reveal     = document.getElementById('reveal');
+
+    function openGift() {
+      giftButton.classList.add('opened');
+      window.setTimeout(() => {
+        intro.style.display = 'none';
+        reveal.classList.add('visible');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 420);
+    }
+    giftButton.addEventListener('click', openGift);
+
+    // Expandir y contraer la descripción completa de la excursión.
+    const description = document.getElementById('excursionDescription');
+    const descriptionToggle = document.getElementById('descriptionToggle');
+
+    descriptionToggle.addEventListener('click', () => {
+      const isExpanded = description.classList.toggle('expanded');
+      description.classList.toggle('collapsed', !isExpanded);
+      descriptionToggle.setAttribute('aria-expanded', String(isExpanded));
+      descriptionToggle.innerHTML = isExpanded
+        ? 'Ver menos <span aria-hidden="true">⌃</span>'
+        : 'Leer descripción completa <span aria-hidden="true">⌄</span>';
+    });
+
+    // Carrusel de las seis imágenes guardadas en la carpeta "imagenes".
+    const carouselTrack = document.getElementById('carouselTrack');
+    const carouselSlides = Array.from(document.querySelectorAll('.carousel-slide'));
+    const carouselDots = document.getElementById('carouselDots');
+    const carouselCounter = document.getElementById('carouselCounter');
+    const previousPhoto = document.getElementById('previousPhoto');
+    const nextPhoto = document.getElementById('nextPhoto');
+    let currentPhoto = 0;
+
+    carouselSlides.forEach((slide, index) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'carousel-dot' + (index === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', `Mostrar foto ${index + 1}`);
+      dot.setAttribute('aria-current', index === 0 ? 'true' : 'false');
+      dot.addEventListener('click', () => showPhoto(index));
+      carouselDots.appendChild(dot);
+    });
+
+    function showPhoto(index) {
+      currentPhoto = (index + carouselSlides.length) % carouselSlides.length;
+      carouselTrack.style.transform = `translateX(-${currentPhoto * 100}%)`;
+      Array.from(carouselDots.children).forEach((dot, dotIndex) => {
+        const isActive = dotIndex === currentPhoto;
+        dot.classList.toggle('active', isActive);
+        dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+      });
+      carouselCounter.textContent = `${currentPhoto + 1} / ${carouselSlides.length}`;
+    }
+
+    previousPhoto.addEventListener('click', () => showPhoto(currentPhoto - 1));
+    nextPhoto.addEventListener('click', () => showPhoto(currentPhoto + 1));
+  </script>
+</body>
+</html>
